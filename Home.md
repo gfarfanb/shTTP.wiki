@@ -25,11 +25,12 @@ Option | Description | Parameters | Scope | Example
 --cred \<credential\> | Set the credential for script by updating `_shttp_auth_credential` | `credential`: Credential name | Manage \| Request | `./gist_comments --cred user-credential`
 --curl \<body-opt\> | Display the related cURL command for the input *command* | `body-opt` *(optional)*: **-f** (show the body as filename only), **-c** (show the body as content) | Request | `./gist_comments command --curl`
 --set \<key-name\> \<value\> | Set a temporal key-value config. This won't saved to `ws/config[.<env>].json` | `key-name`: Config key \| `value`: Override config value | Request | `./gist_comments command --set name "Override value"`
---local \<port\> | Set variables to local execution: `_shttp_protocol="http"` and `_shttp_domain="localhost:<port>"` | `port` *(optional)*: Port (default 8080) | Request | `./gist_comments command --local`
+--local \<port\> | Set variables to local execution: `_shttp_protocol="http"` and `_shttp_domain="localhost:<port>"` | `port` *(optional)*: Port number (default 8080) | Request | `./gist_comments command --local`
+--port \<port\> | Set value to port variable (default 8080) | `port`: Port number | Request | `./gist_comments command --port 80`
 --auth-basic \<credential\> | Set mode to `_shttp_auth_mode="BASIC"` and assign the credential | `credential`: Credential name | Request | `./gist_comments command --auth-basic user-credential`
 --auth-token \<credential\> | Set mode to `_shttp_auth_mode="TOKEN"` and assign the credential | `credential`: Credential name | Request | `./gist_comments command --auth-token user-credential`
 --auth-skip | Set mode to `_shttp_auth_mode="SKIP"` when authorization mode is not required | | Request | `./gist_comments command --auth-skip`
---times \<value\> | Set the number of executions required for the request into `_shttp_request_times`| `value`: Number of executions | Request | `./gist_comments command --times 5`
+--times \<value\> | Set the number of executions required for the request in `_shttp_request_times`| `value`: Number of executions | Request | `./gist_comments command --times 5`
 --open | Set `_shttp_editor_command` with value defined on `editorCommand` config from `ws/settings.json`. This causes to execute `_shttp_editor_command` | | Request | `./gist_comments command --open`
 --help | Display the help message | | Manual | `./gist_comments --help`
 --\<custom\> | Add-on option (only applies if and extension file exists in `ext` directory) | *defined in extension file* | *defined in extension file* | `./gist_comments --<custom>`
