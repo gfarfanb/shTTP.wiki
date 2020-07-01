@@ -4,7 +4,7 @@ Simple HTTP API development environment by command line.
 
 ## Command execution
 
-Command usage: `./<file>[.sh] <command> [<manage-options>] [<request-options>] [--help] [<add-on-options>]`
+Command usage: `./<file>[.sh] <command> [<manage-option>]* [<request-option>]* [--help] [<add-on-option>]*`
 
 **Command options**
 Option | Description | Parameters | Scope | Example
