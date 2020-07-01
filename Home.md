@@ -1,6 +1,12 @@
 # shTTP Manual
 
-## Command running options
+Simple HTTP API development environment by command line.
+
+## Command execution
+
+Command usage: `./<file>[.sh] <command> [<manage-options>] [<request-options>] [--help] [<add-on-options>]`
+
+**Command options**
 Option | Description | Parameters | Scope | Example
 --- | --- | --- | --- | ---
 --list | Display the <command> list (all functions defined into main script) | | Manage | `./gist_comments --list`
@@ -26,6 +32,7 @@ Option | Description | Parameters | Scope | Example
 --times \<value\> | Set the number of executions required for the request into `_shttp_request_times`| `value`: Number of executions | Request | `./gist_comments command --times 5`
 --open | Set `_shttp_editor_command` with value defined on `editorCommand` config from `ws/settings.json`. This causes to execute `_shttp_editor_command` | | Request | `./gist_comments command --open`
 --help | Display the help message | | Manual | `./gist_comments --help`
+--\<custom\> | Add-on option (only applies if and extension file exists in `ext` directory) | *defined in extension file* | *defined in extension file* | `./gist_comments --<custom>`
 
 Scope | Description
 --- | ---
