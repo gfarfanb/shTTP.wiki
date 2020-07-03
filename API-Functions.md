@@ -83,8 +83,42 @@ Function | Description | Parameters | Return | Example
 
 ## Builder functions
 
+Function | Description | Parameters | Return | Example
+--- | --- | --- | --- | ---
+**url** | Setter for `_shttp_url`. Request URL. During request, if its value is empty, the URL will be build by: `<protocol>://<domain><base-path><endpoint>` | `$1` Request URL | `void` | `url "http://localhost/path"`
+**protocol** | Setter for `_shttp_protocol`. Request protocol: `<protocol>://any.host/any/endpoint` | `$1` Request Protocol | `void` | `protocol "http"`
+**domain** | Setter for `_shttp_domain`. Request domain: `https://<domain>/any/endpoint` | `$1` Request domain | `void` | `domain "any.host"`
+**port** | Setter for `_shttp_port`. Request port: `https://any.domain<:port>/any/endpoint` | `$1` Request port | `void` | `port 8080`
+**localPort** | Setter for `_shttp_local`. Local request port (if this is different to *0* URL will be built for local environment) | `$1` Request port | `void` | `localPort 80`
+**basePath** | Setter for `_shttp_base_path`. Request base path: `https://any.host/<base-path>/endpoint` | `$1` Request base path | `void` | `basePath "/root/path"`
+**endpoint** | Setter for `_shttp_endpoint`. Request endpoint: `https://any.host/any/<endpoint>` | `$1` Request endpoint | `void` | `endpoint /endpoint/path`
+**method** | Setter for `_shttp_method`. Request method. Allowed values: [*GET* \| *POST* \| *PUT* \| *PATCH* \| *DELETE* \| *HEAD* \| *OPTIONS* ] | `$1` Request method | `void` | `method "GET"`
+**hd** | Setter for `_shttp_headers`. If the header starts with `!` so the header is considered as unique value and header with that flag will be remained. <br> Request headers. Default values for [*Content-Type* \| *Authorization* \| *Host*] could be assigned during request execution. | `$1` Header name <br> `$2` Header value | `void` | `hd "Content-Type" "application/json"`
+**header** | Alias for **hd** function | `$1` Header name <br> `$2` Header value | `void` | `header "Content-Type" "application/json"`
+**body** | Setter for `_shttp_body` file. Request body filename. During request execution will be appended to [cURL] command | `$1` *(optional)* Offset value <br> `$2` *(optional)* Repeat option: <br> `[0-9]+t` `t` for times <br> `[0-9]+tn` `t` for times and new lines per part <br> `[0-9]+s` `s` for size in bytes <br> `[0-9]+sn` `sn` for size in bytes and new lines per part <br> `$@` Request body parts | `void` | `body "{" "\"name\":" "\"test\"" "}"` <br> `body "{\"name\": \"test\"}"` <br> `body 0 "5t" "Lorem ipsum"` <br> `body 0 "5tn" "Lorem ipsum"` <br> `body 0 "110s" "Lorem ipsum"` <br> `body 0 "110sn" "Lorem ipsum"`
+**bodyAsFile** | Setter for `_shttp_body` file. A request body file is directly defined by this function. Request body filename. During request execution will be appended to [cURL] command. | `$1` Body filename | `void` | `bodyAsFile "content.json"`
+**form** | Setter for `_shttp_form`. Request key-value entries for data form. If it is specified default `Content-Type` header will be `multipart/form-data` otherwise will be `application/json` | `$1` Form field name <br> `$2` Form fiel value | `void` | `form "name" "value"`
+**formFilePart** | Setter for `_shttp_form_files` and a form file field. Every field is added with the following form: `[name]=@'_shttp_output'.form.field.[name]`. Request key-value filename fields for data form. If it is specified default `Content-Type` header will be `multipart/form-data` otherwise will be `application/json` | `$1` Form field name <br> `$2` *(optional)* Offset value <br> `$3` *(optional)* Repeat option: <br> `[0-9]+t` `t` for times <br> `[0-9]+tn` `t` for times and new lines per part <br> `[0-9]+s` `s` for size in bytes <br> `[0-9]+sn` `sn` for size in bytes and new lines per part <br> `$@` Request file parts | `void` | `formFilePart "file" "{" "\"name\":" "\"test\"" "}"` <br> `formFilePart "file" "{\"name\": \"test\"}"` <br> `formFilePart "file" 0 "5t" "Lorem ipsum"` <br> `formFilePart "file" 0 "5tn" "Lorem ipsum"` <br> `formFilePart "file" 0 "110s" "Lorem ipsum"` <br> `formFilePart "file" 0 "110sn" "Lorem ipsum"`
+**qp** | Setter for `_shttp_query_params`. Request key-value entries for *Query Parameters* | `$1` Query parameter name <br> `$2` Query parameter value | `void` | `qp "name" "value"`
+**queryParam** | Alias for **qp** function | `$1` Query parameter name <br> `$2` Query parameter value | `void` | `queryParam "name" "value"`
+**curlOpts** | Setter for `_shttp_curl_opts`. Additional [cURL] options | `$@` [cURL] options | `void` | `curlOpts "--basic" "-u user:password"`
+**authMode** | Setter for `_shttp_auth_mode`. Authorization mode. Allowed values: [*BASIC* | *TOKEN* | *SKIP*]. <br> a) *BASIC*: HTTP Basic Authentication <br> b) *TOKEN*: Header Authorization <br> c) *SKIP*: No authorization mode | `$1` Request authorization mode | `void` | `authMode "BASIC"`
+**credential** | Setter for `_shttp_auth_credential`. Authentication credential identifier. The credential must be in `ws/credentials[.<env>].json`. Regarding to `_shttp_auth_mode` credential must have the following fields: <br> a) *BASIC*: `username`, `password` <br> b) *HEADER*: `token`, `type` | `$1` Request authentication credential | `void` | `credential "user-credential"`
+**times** | Setter for `_shttp_request_times`. Number of request executions | `$1` Request times | `void` | `times 5`
+**editor** | Setter for `_shttp_editor_command`. If value is defined, that command will be executed as last tasks of the request. <br> For specify the output file just add `:OUTPUT` in the editor command | `$1` Editor command | `void` | `editor "/c/Program\\ Files/Sublime\\ Text\\ 3/sublime_text.exe :OUTPUT"`
+**output** | Setter for `_shttp_output`. Response output base filename. During request this filename will be used for make files: `<output>.output`, `<output>.trace` and `<output>.failed` | `$1` Output basename | `void` | `output "output/response"`
+**env** | Setter for `_shttp_env`. Configuration environment file. If environment is assigned file will have this form: `ws/config.<env>.json` | `$1` Environment suffix | `void` | `env "stage"`
+**mainOpt** | Explicitly sets parameters to `_shttp_input_params` only if there are no input parameters (options from command execution) | `$*` Defined input parameters | `void` | `mainOpts --set "name" "value" --times 5`
+
 
 ## Mock functions
+
+Function | Description | Parameters | Return | Example
+--- | --- | --- | --- | ---
+**mockEnabled** | Sets to enabled `_shttp_mock_enabled`. Flag for enable request mock: <br> *1*: enabled <br> *0*: disabled | | `void` | `mockEnabled`
+**mockOutput** | Setter for `_shttp_mock_output` file. Mock output filename | `$1` *(optional)* Offset value <br> `$2` *(optional)* Repeat option: <br> `[0-9]+t` `t` for times <br> `[0-9]+tn` `t` for times and new lines per part <br> `[0-9]+s` `s` for size in bytes <br> `[0-9]+sn` `sn` for size in bytes and new lines per part <br> `$@` Mock output parts | `void` | `mockOutput "{" "\"name\":" "\"test\"" "}"` <br> `mockOutput "{\"name\": \"test\"}"` <br> `mockOutput 0 "5t" "Lorem ipsum"` <br> `mockOutput 0 "5tn" "Lorem ipsum"` <br> `mockOutput 0 "110s" "Lorem ipsum"` <br> `mockOutput 0 "110sn" "Lorem ipsum"`
+**mockStatus** | Setter for response HTTP status for mocked request in `_shttp_mock_trace` (mock trace file) | `$1` HTTP Status | `void` | `mockStatus 200`
+**mockHeaders** | Setter for response HTTP headers for mocked request in `_shttp_mock_trace` (mock trace file) | `$@` HTTP Headers | `void` | `mockHeaders "Content-Type: application/json" "Authorization: Bearer 5555ssss"`
 
 
 [cURL]: https://github.com/curl/curl
