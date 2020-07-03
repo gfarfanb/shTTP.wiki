@@ -2,22 +2,10 @@
 
 Simple HTTP API development environment by command line.
 
-* [Command definition](https://github.com/gfarfanb/shTTP/wiki#command-definition)
-* [Command execution](https://github.com/gfarfanb/shTTP/wiki#command-execution)
-	* [Command options](https://github.com/gfarfanb/shTTP/wiki#command-options)
-	* [Options scopes](https://github.com/gfarfanb/shTTP/wiki#options-scopes)
-* [Environment variables](https://github.com/gfarfanb/shTTP/wiki#environment-variables)
-* [API functions](https://github.com/gfarfanb/shTTP/wiki#api-functions)
-	* [Logging functions](https://github.com/gfarfanb/shTTP/wiki#logging-functions)
-	* [Util functions](https://github.com/gfarfanb/shTTP/wiki#util-functions)
-* [Workspace](https://github.com/gfarfanb/shTTP/wiki#workspace)
-* [Execution history](https://github.com/gfarfanb/shTTP/wiki#execution-history)
-* [Execution output](https://github.com/gfarfanb/shTTP/wiki#execution-output)
-* [Add-ons](https://github.com/gfarfanb/shTTP/wiki#add-ons)
-
-
 ## Command definition
 
+<img src="https://raw.githubusercontent.com/wiki/gfarfanb/shTTP/img/command-execution-request.png" alt="Command Execution - Request" />
+<img src="https://raw.githubusercontent.com/wiki/gfarfanb/shTTP/img/command-execution-flow.png" alt="Command Execution - Flow" />
 
 ## Command execution
 
@@ -67,7 +55,7 @@ Variable | Description
 --- | ---
 **SAVED_LOGS** | `true` for saved logs on `/tmp/_shttp_basename.yyyy-mm-dd.log` otherwise logs only will print by *echo* function. Default `false`
 **DEBUG_MODE** | `true` for show default debug logs for internal functions otherwise debug log is skipped. Default `false`
-**CHECK_DEPENDENCIES** | `true` for check if [cURL](https://github.com/curl/curl) or [jq](https://github.com/stedolan/jq) are already installed otherwise check is skipped. Default `false`
+**CHECK_DEPENDENCIES** | `true` for check if [cURL] or [jq] are already installed otherwise check is skipped. Default `false`
 
 
 ## API functions
@@ -92,27 +80,34 @@ Function | Description | Parameters | Return | Example
 **arr_rnd** | Gets a random value from an array | `$*` Elements | `string` Random element | `arr_rnd "${some_declared_array[@]}"`
 **bool_rnd** | Gets a random boolean | | `string` *true* or *false* | `bool_rnd`
 **num_rnd** | Generates a random number | `$1` Max digits <br> `$2` Max decimals <br> `$3` Negatives flag <br> **0** (only positives) <br> **1** (only negatives) <br> *otherwise* (positives and negatives) | `string` Random number | `num_rnd 3 0 0`
-**num_add** | Addition arithmetic operation | `$1` Number *A* <br> `$2` Number *B* | `string` Addition result | `num_add '5.5' '44.5'`
-**num_subtract** | Subtraction arithmetic operation | `$1` Minuend <br> `$2` Subtrahend | `string` Difference result | `num_subtract '10.5' '5.5'`
-**num_multiply** | Multiplication arithmetic operation | `$1` Multiplicand <br> `$2` Multiplier | `string` Multiplication result | `num_multiply '5.5' '10'`
-**num_divide** | Division arithmetic operation | `$1` Dividend <br> `$2` Divisor | `string` Division result | `num_divide '10' '5.5'`
-**num_modulo** | Modulo operation | `$1` Dividend <br> `$2` Divisor | `string` Reminder of division | `num_modulo '10' '5.5'`
-**now_ms** | Gets a now timestamp in milliseconds. It is possible the timestamp by using terms tags, e.g.: `+5D` (adds *5* days) | `$1` Addition/Subtraction term `[+\|-]<num>[s\|m\|h\|D\|W\|M\|Y]` <br> **s** (seconds) <br> **m** (minutes) <br> **h** (hours) <br> **D** (days) <br> **W** (weeks) <br> **M** (months) <br> **Y** (years) | `string` Milliseconds timestamp | `now_ms '+5D'`
-**lt** | Less than (*&lt;*) operator | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is less than B otherwise *false* | `lt 5 2`
-**lt_str** | Less than (*&lt;*) operator for strings | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is less than B otherwise *false* | `lt_str 'a' 'A'`
-**lte** | Less than or equals to (*&lt;=*) operator | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is less than or equals to B otherwise *false* | `lte 5 2`
-**lte_str** | Less than or equals to (*&lt;=*) operator for strings | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is less than or equals to B otherwise *false* | `lst_str 'a' 'A'`
-**gt** | Greater than (*&gt;*) operator | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is greater than B otherwise *false* | `gt 5 2`
-**gt_str** | Greater than (*&gt;*) operator for strings | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is greater than B otherwise *false* | `gt_str 'a' 'A'`
-**gte** | Greater than or equals to (*&gt;=*) operator | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is greater than or equals to B otherwise *false* | `gte 5 4`
-**gte_str** | Greater than or equals to (*&gt;=*) operator for strings | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is greater than or equals to B otherwise *false* | `gte_str 'a' 'A'`
-**eq** | Equals to (*==*) operator | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is equals to B otherwise *false* | `eq 5 2`
-**eq_str** | Equals to (*==*) operator for strings | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is equals to B otherwise *false* | `eq_str 'a' 'A'`
-**neq** | Not equals to (*!=*) operator | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is not equals to B otherwise *false* | `neq 5 2`
-**neq_str** | Not equals to (*!=*) operator for strings | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is not equals to B otherwise *false* | `neq_str 'a' 'A'`
+**num_add** | Addition arithmetic operation <br> *\* Requires [jq] for working* | `$1` Number *A* <br> `$2` Number *B* | `string` Addition result | `num_add '5.5' '44.5'`
+**num_subtract** | Subtraction arithmetic operation <br> *\* Requires [jq] for working* | `$1` Minuend <br> `$2` Subtrahend | `string` Difference result | `num_subtract '10.5' '5.5'`
+**num_multiply** | Multiplication arithmetic operation <br> *\* Requires [jq] for working* | `$1` Multiplicand <br> `$2` Multiplier | `string` Multiplication result | `num_multiply '5.5' '10'`
+**num_divide** | Division arithmetic operation <br> *\* Requires [jq] for working* | `$1` Dividend <br> `$2` Divisor | `string` Division result | `num_divide '10' '5.5'`
+**num_modulo** | Modulo operation <br> *\* Requires [jq] for working* | `$1` Dividend <br> `$2` Divisor | `string` Reminder of division | `num_modulo '10' '5.5'`
+**now_ms** | Gets a now timestamp in milliseconds. It is possible the timestamp by using terms tags, e.g.: `+5D` (adds *5* days) <br> *\* Requires [jq] for working* | `$1` Addition/Subtraction term `[+\|-]<num>[s\|m\|h\|D\|W\|M\|Y]` <br> **s** (seconds) <br> **m** (minutes) <br> **h** (hours) <br> **D** (days) <br> **W** (weeks) <br> **M** (months) <br> **Y** (years) | `string` Milliseconds timestamp | `now_ms '+5D'`
+**lt** | Less than (*&lt;*) operator <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is less than B otherwise *false* | `lt 5 2`
+**lt_str** | Less than (*&lt;*) operator for strings <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is less than B otherwise *false* | `lt_str 'a' 'A'`
+**lte** | Less than or equals to (*&lt;=*) operator <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is less than or equals to B otherwise *false* | `lte 5 2`
+**lte_str** | Less than or equals to (*&lt;=*) operator for strings <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is less than or equals to B otherwise *false* | `lst_str 'a' 'A'`
+**gt** | Greater than (*&gt;*) operator <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is greater than B otherwise *false* | `gt 5 2`
+**gt_str** | Greater than (*&gt;*) operator for strings <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is greater than B otherwise *false* | `gt_str 'a' 'A'`
+**gte** | Greater than or equals to (*&gt;=*) operator <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is greater than or equals to B otherwise *false* | `gte 5 4`
+**gte_str** | Greater than or equals to (*&gt;=*) operator for strings <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is greater than or equals to B otherwise *false* | `gte_str 'a' 'A'`
+**eq** | Equals to (*==*) operator <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is equals to B otherwise *false* | `eq 5 2`
+**eq_str** | Equals to (*==*) operator for strings <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is equals to B otherwise *false* | `eq_str 'a' 'A'`
+**neq** | Not equals to (*!=*) operator <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is not equals to B otherwise *false* | `neq 5 2`
+**neq_str** | Not equals to (*!=*) operator for strings <br> *\* Requires [jq] for working* | `$1` Value *A* <br> `$2` Value *B* | `string` *true* if A is not equals to B otherwise *false* | `neq_str 'a' 'A'`
 **remove_map** | Remove an array element by key (start-with of the value). The original array is passed by the name of the array, so the function is able to evaluate that name as a variable | `$1` Key (start-with) of the map (case sensitive) <br> `$2` Name of the array variable | `void` | `remove_map 'key' 'some_declared_array'`
-**put_map** | Put an array element by key-value. The original array is passed by the name of the array, so the function is able to evaluate that name as a variable. There is no separator for key-value because a concatenated string ('key'+'value') is saved as an array element | `$1` Key (start-with) of the map <br> `$2` Value (string part) of the map <br> `$3` Name of the array variable | `void` | `put_map 'key' 'value' 'some_declared_array'`
+**put_map** | Put an array element by key-value. The original array is passed by the name of the array, so the function is able to evaluate that name as a variable. There is no separator for key-value because a concatenated string (`'key'+'value'`) is saved as an array element | `$1` Key (start-with) of the map <br> `$2` Value (string part) of the map <br> `$3` Name of the array variable | `void` | `put_map 'key' 'value' 'some_declared_array'`
 **get_map** | Get and element from an array. The original array is passed by the name of the array, so the function is able to evaluate that name as a variable | `$1` Key (start-with) of the map <br> `$2` Name of the array variable | `string` Value (string part) of the map | `get_map 'key' 'some_declared_array'`
+
+#### Public functions
+
+Function | Description | Parameters | Return | Example
+--- | --- | --- | --- | ---
+**step** | In request flow step this is an external request call: input parameters processing, and request execution. In a flow execution context the `--times` option does not work for steps because it is used for repeat flow execution. It is recommended to use inside a flow function. This is the step process: <br> 1. Execute option functions based on input parameters <br> 2. Log executed step <br> 3. Execute request command <br> 4. Reset request variables | `$1` Request command <br> `$@` Request options | `void` | `step command --auth-basic user-credential`
+
 
 
 ## Workspace
@@ -125,3 +120,7 @@ Function | Description | Parameters | Return | Example
 
 
 ## Add-ons
+
+
+[cURL]: https://github.com/curl/curl
+[jq]: https://github.com/stedolan/jq
