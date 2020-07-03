@@ -9,6 +9,7 @@
 	* [Logging functions](https://github.com/gfarfanb/shTTP/wiki#logging-functions)
 	* [Util functions](https://github.com/gfarfanb/shTTP/wiki#util-functions)
 	* [Public functions](https://github.com/gfarfanb/shTTP/wiki#public-functions)
+	* [Assertion functions](https://github.com/gfarfanb/shTTP/wiki#assertion-functions)
 * [Workspace](https://github.com/gfarfanb/shTTP/wiki#workspace)
 * [Execution history](https://github.com/gfarfanb/shTTP/wiki#execution-history)
 * [Execution output](https://github.com/gfarfanb/shTTP/wiki#execution-output)
