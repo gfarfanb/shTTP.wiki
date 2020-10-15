@@ -59,17 +59,5 @@ Variable | Description
 **CHECK_DEPENDENCIES** | `true` for check if [cURL] or [jq] are already installed otherwise check is skipped. Default `false`
 
 
-## Workspace
-
-
-## Execution history
-
-
-## Execution output
-
-
-## Add-ons
-
-
 [cURL]: https://github.com/curl/curl
 [jq]: https://github.com/stedolan/jq
